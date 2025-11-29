@@ -13,10 +13,18 @@ class GroqSettings(BaseModel):
     model: str = Field(default="openai/gpt-oss-20b", description="Groq Model to use")
 
 
-# --- Groq Configuration ---
+# --- OpenAI Configuration ---
 class OpenAISettings(BaseModel):
     api_key: str = Field(default="", description="OpenAI API Key")
     model: str = Field(default="gpt-4o-mini", description="OpenAI Model to use")
+
+
+# --- Ollama Configuration ---
+class OllamaSettings(BaseModel):
+    base_url: str = Field(
+        default="http://localhost:11434", description="Ollama Base URL"
+    )
+    model: str = Field(default="llama3.2", description="Ollama Model to use")
 
 
 # --- Superlinked Configuration ---
@@ -39,6 +47,7 @@ class QdrantSettings(BaseModel):
 class Settings(BaseSettings):
     groq: GroqSettings = Field(default_factory=GroqSettings)
     openai: OpenAISettings = Field(default_factory=OpenAISettings)
+    ollama: OllamaSettings = Field(default_factory=OllamaSettings)
     superlinked: SuperlinkedSettings = Field(default_factory=SuperlinkedSettings)
     qdrant: QdrantSettings = Field(default_factory=QdrantSettings)
     
